@@ -1,0 +1,3 @@
+<launch>
+    <node name="bimanual_collector" pkg="teleop" type="bimanual_collection_client.py" output="screen"/>
+</launch>

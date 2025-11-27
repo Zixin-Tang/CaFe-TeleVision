@@ -1,0 +1,4 @@
+<launch>
+    <node name="arm_zmq_server" pkg="teleop" type="zmq_arm_server.py" output="screen">
+    </node>
+</launch>

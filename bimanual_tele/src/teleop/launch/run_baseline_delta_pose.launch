@@ -1,0 +1,85 @@
+<launch>
+    <arg name="debug" default="false"/>
+    <arg name="ee_type" default="gripper"/>
+
+    <!-- frequency -->
+    <arg name="ctrl_fq" default="30"/>
+    
+
+    <!-- zmq: get VRController information -->
+    <arg name="zmq_message_type" default="json"/>
+
+    <arg name="zmq_ip" default="192.168.10.30"/>
+    <arg name="zmq_port" default="5005"/>
+
+    <!-- related to arm base frame -->
+    <arg name="left_curr_q_topic" default="/panda_left/joint_states"/>
+    <arg name="right_curr_q_topic" default="/panda_right/joint_states"/>
+
+    <!-- related to arm base frame -->
+    <arg name="left_curr_pose_topic" default="/panda_left/cartesian_states"/>
+    <arg name="right_curr_pose_topic" default="/panda_right/cartesian_states"/>
+
+    <!-- Default: related to torsoend frame, check with ros parameter "xsens_ref_frame"-->
+    <arg name="left_arm_pose_xsens_topic" default="/xsens/left_tcp2armbase"/>
+    <arg name="right_arm_pose_xsens_topic" default="/xsens/right_tcp2armbase"/>
+
+    <!-- arm tcp related to arm base frame -->
+    <arg name="left_arm_control_topic" default="/panda_left/cartesian_command_tele"/>
+    <arg name="right_arm_control_topic" default="/panda_right/cartesian_command_tele"/>
+
+    <!-- ee: softhand -->
+    <arg name="left_softhand_synergies_topic" default="/qbhand2m_chain/control/qbhand2m1_synergies_trajectory_controller/command"/>
+    <arg name="right_softhand_synergies_topic" default="/qbhand2m_chain/control/qbhand2m2_synergies_trajectory_controller/command"/>
+
+    <!-- ee: gripper -->
+    <arg name="left_gripper_service_topic" default="/panda_left/execute_franka_gripper_grasp"/>
+    <arg name="right_gripper_service_topic" default="/panda_right/execute_franka_gripper_grasp"/>
+
+
+
+    <group if="$(eval arg('ee_type') == 'gripper')">
+        <node name="teleop" pkg="teleop" type="baseline_delta_pose.py" output="screen">
+            <param name="debug" value="$(arg debug)"/>
+            <param name="ee_type" value="$(arg ee_type)"/>
+            <param name="ctrl_fq" value="$(arg ctrl_fq)"/>
+            <param name="zmq_message_type" value="$(arg zmq_message_type)"/>
+            <param name="zmq_ip" value="$(arg zmq_ip)"/>
+            <param name="zmq_port" value="$(arg zmq_port)"/>
+            <param name="left_curr_q_topic" value="$(arg left_curr_q_topic)"/>
+            <param name="right_curr_q_topic" value="$(arg right_curr_q_topic)"/>
+            <param name="left_curr_pose_topic" value="$(arg left_curr_pose_topic)"/>
+            <param name="right_curr_pose_topic" value="$(arg right_curr_pose_topic)"/>
+            <param name="left_arm_pose_xsens_topic" value="$(arg left_arm_pose_xsens_topic)"/>
+            <param name="right_arm_pose_xsens_topic" value="$(arg right_arm_pose_xsens_topic)"/>
+            <param name="left_arm_control_topic" value="$(arg left_arm_control_topic)"/>
+            <param name="right_arm_control_topic" value="$(arg right_arm_control_topic)"/>
+            <param name="left_ee_control_topic" value="$(arg left_gripper_service_topic)"/>
+            <param name="right_ee_control_topic" value="$(arg right_gripper_service_topic)"/>
+        </node>
+    </group>
+
+    <group if="$(eval arg('ee_type') == 'softhand')">
+        <node name="teleop" pkg="teleop" type="baseline_delta_pose.py" output="screen">
+            <param name="debug" value="$(arg debug)"/>
+            <param name="ee_type" value="$(arg ee_type)"/>
+            <param name="ctrl_fq" value="$(arg ctrl_fq)"/>
+            <param name="zmq_message_type" value="$(arg zmqMzmq_message_typeessageType)"/>
+            <param name="zmq_ip" value="$(arg zmq_ip)"/>
+            <param name="zmq_port" value="$(arg zmq_port)"/>
+            <param name="left_curr_q_topic" value="$(arg left_curr_q_topic)"/>
+            <param name="right_curr_q_topic" value="$(arg right_curr_q_topic)"/>
+            <param name="left_curr_pose_topic" value="$(arg left_curr_pose_topic)"/>
+            <param name="right_curr_pose_topic" value="$(arg right_curr_pose_topic)"/>
+            <param name="left_arm_pose_xsens_topic" value="$(arg left_arm_pose_xsens_topic)"/>
+            <param name="right_arm_pose_xsens_topic" value="$(arg right_arm_pose_xsens_topic)"/>
+            <param name="left_arm_control_topic" value="$(arg left_arm_control_topic)"/>
+            <param name="right_arm_control_topic" value="$(arg right_arm_control_topic)"/>
+            <param name="left_ee_control_topic" value="$(arg left_softhand_synergies_topic)"/>
+            <param name="right_ee_control_topic" value="$(arg right_softhand_synergies_topic)"/>
+        </node>
+    </group>
+
+
+</launch>
+

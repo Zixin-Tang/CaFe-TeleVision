@@ -1,0 +1,21 @@
+<launch>
+
+    <arg name="ip" default=""/>
+    <arg name="port" default="9763"/>
+    <!-- All frames will be transformed regarding to the reference frame,
+         could be 'Pelvis', 'T8', or 'world' -->
+    <arg name="ref_frame" default="T8"/>
+    <!--  Scale the position of the pose if src_frame_id is not None.
+          Its value equals to the robot/human body dimension ratio  -->
+          
+    <!-- The publish rate is for publish the converted messages, it should not be larger than source rate -->
+    <arg name="rate" default="60"/>
+
+    <param name="xsens_ref_frame" value="$(arg ref_frame)"/>
+    <node pkg="xsens" type="server.py" name="xsens_server" output="screen">
+        <param name="ip" value="$(arg ip)"/>
+        <param name="port" value="$(arg port)"/>
+        <param name="rate" value="$(arg rate)"/>
+    </node>
+
+</launch>

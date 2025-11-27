@@ -1,0 +1,3 @@
+<launch>
+    <node name="bimanual_zmq_server" pkg="teleop" type="zmq_bimanual_server.py" output="screen"/>
+</launch>
